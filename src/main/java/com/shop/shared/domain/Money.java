@@ -5,7 +5,7 @@ import java.math.RoundingMode;
 import java.util.Currency;
 import java.util.Objects;
 
-public record Money(BigDecimal amount, Currency currency) {
+public record Money(BigDecimal amount, Currency currency) implements Comparable<Money> {
 
     public Money {
         Objects.requireNonNull(amount, "amount must not be null");
@@ -46,6 +46,13 @@ public record Money(BigDecimal amount, Currency currency) {
 
     public Money negate() {
         return of(amount.negate(), currency);
+    }
+
+    @Override
+    public int compareTo(Money other) {
+        Objects.requireNonNull(other, "other must not be null");
+        requireSameCurrency(other);
+        return amount.compareTo(other.amount);
     }
 
     private void requireSameCurrency(Money other) {
