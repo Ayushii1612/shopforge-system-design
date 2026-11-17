@@ -1,2 +1,2 @@
 # shopforge-system-design
-E-commerce system design in practice: LLD patterns + HLD scaling (caching, read replicas, event-driven, outbox, saga). Java/Spring Boot, React, PostgreSQL, Redis.
+Full-stack e-commerce platform built to showcase LLD: pure domain core, Decorator pricing, Strategy payments, State-based orders, race-free inventory, transactional outbox. Spring Boot, React, PostgreSQL, Redis.
