@@ -161,9 +161,17 @@ class CheckoutServiceTest {
     }
 
     private static class InMemoryOrderPort implements OrderPort {
+        private final java.util.Map<com.shop.shared.domain.OrderId, Order> orders = new java.util.HashMap<>();
+
         @Override
         public Order save(Order order) {
+            orders.put(order.getId(), order);
             return order;
+        }
+
+        @Override
+        public java.util.Optional<Order> findById(com.shop.shared.domain.OrderId id) {
+            return java.util.Optional.ofNullable(orders.get(id));
         }
     }
 

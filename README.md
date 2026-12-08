@@ -185,16 +185,16 @@ Implemented behavior includes:
 - stateless Spring Security with customer, seller, and admin role rules
 - public catalog search REST endpoints
 - authenticated cart get/add/update/remove REST endpoints
+- HMAC-signed payment webhook reconciliation endpoint
+- idempotent processed-event storage for repeated deliveries
 - PostgreSQL runtime configuration with environment-based credentials
 
-The catalog/cart REST, webhook, TTL cleanup, and frontend phases remain.
+The TTL cleanup and frontend phases remain.
 
 The next logical steps are:
 
-1. catalog and cart REST endpoints
-2. payment webhook and reconciliation endpoints
-3. TTL cleanup and reconciliation jobs
-4. frontend integration and deployment scaffolding
+1. reservation TTL cleanup and reconciliation jobs
+2. frontend integration and deployment scaffolding
 
 ## Documentation
 
