@@ -51,6 +51,12 @@ public class AuthController {
         if (!user.isActive() || !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials");
         }
-        return new AuthResponse(jwtService.generate(user), "Bearer", user.getEmail(), user.getRole().name());
+        return new AuthResponse(
+                jwtService.generate(user),
+                "Bearer",
+                user.getEmail(),
+                user.getRole().name(),
+                user.getId().value().toString()
+        );
     }
 }

@@ -37,6 +37,22 @@ public class ReservationEntity {
         this.status = status;
     }
 
+    public UUID getId() {
+        return id;
+    }
+
+    public String getSku() {
+        return sku;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public Instant getExpiresAt() {
+        return expiresAt;
+    }
+
     public String getStatus() {
         return status;
     }

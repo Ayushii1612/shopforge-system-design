@@ -187,14 +187,36 @@ Implemented behavior includes:
 - authenticated cart get/add/update/remove REST endpoints
 - HMAC-signed payment webhook reconciliation endpoint
 - idempotent processed-event storage for repeated deliveries
+- scheduled reservation TTL cleanup
+- idempotent expired-reservation stock restoration
+- admin inventory reconciliation endpoint
 - PostgreSQL runtime configuration with environment-based credentials
 
-The TTL cleanup and frontend phases remain.
+## Frontend
 
-The next logical steps are:
+The React storefront is available in `frontend/`.
 
-1. reservation TTL cleanup and reconciliation jobs
-2. frontend integration and deployment scaffolding
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The Vite development server runs at `http://localhost:5173` and proxies `/api` requests to Spring Boot on port `8080`.
+
+## Docker Compose
+
+Run the full stack with PostgreSQL, Spring Boot, and the frontend:
+
+```bash
+docker compose up --build
+```
+
+Services:
+
+- Frontend: `http://localhost:5173`
+- Backend: `http://localhost:8080`
+- PostgreSQL: `localhost:5432`
 
 ## Documentation
 
