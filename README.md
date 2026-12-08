@@ -183,6 +183,8 @@ Implemented behavior includes:
 - fixed shipping quote adapter
 - JWT signup/login endpoints with BCrypt password hashing
 - stateless Spring Security with customer, seller, and admin role rules
+- public catalog search REST endpoints
+- authenticated cart get/add/update/remove REST endpoints
 - PostgreSQL runtime configuration with environment-based credentials
 
 The catalog/cart REST, webhook, TTL cleanup, and frontend phases remain.

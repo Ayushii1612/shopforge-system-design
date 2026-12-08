@@ -26,7 +26,10 @@ public class JpaCartAdapter implements CartPort {
     @Transactional(readOnly = true)
     public Cart loadActiveCart(UserId userId) {
         CartEntity entity = repository.findByUserId(userId.value())
-                .orElseThrow(() -> new IllegalStateException("Cart not found for user " + userId.value()));
+                .orElse(null);
+        if (entity == null) {
+            return new Cart(userId, List.of());
+        }
         List<CartItem> items = new ArrayList<>();
         for (CartItemEntity item : entity.getItems()) {
             items.add(new CartItem(
