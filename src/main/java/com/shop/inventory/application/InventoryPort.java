@@ -8,6 +8,8 @@ import java.util.Optional;
 public interface InventoryPort {
     Optional<StockEntry> findStock(Sku sku);
 
+    void saveStock(StockEntry stock);
+
     boolean reserve(Sku sku, int quantity);
 
     void release(Sku sku, int quantity);

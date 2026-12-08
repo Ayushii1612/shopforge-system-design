@@ -165,15 +165,33 @@ mvn spring-boot:run
 
 ## Current Status
 
-This repository is currently in the design-and-domain implementation phase. It includes the core domain model, architecture constraints, and business primitives needed to support a real e-commerce platform, but it does not yet include the full REST API, persistence adapters, or frontend UX layer.
+The repository now includes the complete core domain model, an architecture test suite, and the first application-level checkout orchestration slice.
+
+Implemented behavior includes:
+
+- cart loading and validation
+- ordered SKU reservation
+- automatic reservation rollback on checkout failure
+- purchase-time order item snapshots
+- shipping quote lookup
+- idempotency-key-aware payment authorization
+- checkout result composition
+- JPA inventory and reservation persistence with H2 integration coverage
+- JPA cart and order aggregate persistence with purchase-time price snapshots
+- JPA payment persistence with idempotency-key lookup
+- REST `POST /api/v1/checkout` endpoint with validation DTOs
+- fixed shipping quote adapter
+- PostgreSQL runtime configuration with environment-based credentials
+
+The auth/UI and operational layers are the next implementation phases.
 
 The next logical steps are:
 
-1. Application-layer use cases and ports.
-2. Persistence and JPA adapters.
-3. Controller and DTO layers.
-4. Security and authentication flows.
-5. Frontend integration and deployment scaffolding.
+1. user authentication and role-based security
+2. catalog and cart REST endpoints
+3. payment webhook and reconciliation endpoints
+4. TTL cleanup and reconciliation jobs
+5. frontend integration and deployment scaffolding
 
 ## Documentation
 
