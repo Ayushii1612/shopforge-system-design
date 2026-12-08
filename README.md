@@ -181,17 +181,18 @@ Implemented behavior includes:
 - JPA payment persistence with idempotency-key lookup
 - REST `POST /api/v1/checkout` endpoint with validation DTOs
 - fixed shipping quote adapter
+- JWT signup/login endpoints with BCrypt password hashing
+- stateless Spring Security with customer, seller, and admin role rules
 - PostgreSQL runtime configuration with environment-based credentials
 
-The auth/UI and operational layers are the next implementation phases.
+The catalog/cart REST, webhook, TTL cleanup, and frontend phases remain.
 
 The next logical steps are:
 
-1. user authentication and role-based security
-2. catalog and cart REST endpoints
-3. payment webhook and reconciliation endpoints
-4. TTL cleanup and reconciliation jobs
-5. frontend integration and deployment scaffolding
+1. catalog and cart REST endpoints
+2. payment webhook and reconciliation endpoints
+3. TTL cleanup and reconciliation jobs
+4. frontend integration and deployment scaffolding
 
 ## Documentation
 

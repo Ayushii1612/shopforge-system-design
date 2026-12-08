@@ -27,6 +27,14 @@ class AuthControllerTest {
     private MockMvc mockMvc;
 
     @Test
+    void protectedCheckoutRequiresAuthentication() throws Exception {
+        mockMvc.perform(post("/api/v1/checkout")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"address\":\"123 Main St\",\"shippingMethod\":\"STANDARD\"}"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void signupAndLoginIssueBearerToken() throws Exception {
         mockMvc.perform(post("/api/v1/auth/signup")
                         .contentType(MediaType.APPLICATION_JSON)
